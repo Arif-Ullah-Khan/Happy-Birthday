@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a28">
+<title>A Little World Made for Kamran</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<canvas id="fx"></canvas><div id="hearts"></div><div id="balloons"></div>
+<div id="mc"><button id="music" aria-label="Play or pause music">♪</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume"></div>
+
+<header id="intro">
+  <p class="eyebrow">Something special is waiting for you, <span data-name></span>…</p>
+  <h1><span class="grad">Happy<br>Birthday</span></h1>
+  <div><button id="open" class="glow">Open Your Surprise ❤️</button></div>
+  <p class="sub">A Little World Made for <span data-name></span> · <span data-date></span></p>
+</header>
+
+<main>
+  <section id="memories"><h2 class="grad reveal">Our Friendship Memories</h2><div id="gallery"></div><p id="cap"></p></section>
+  <section id="wishes">
+    <div class="aurora" aria-hidden="true"></div><div id="motes" aria-hidden="true"></div>
+    <div id="wstage" class="reveal">
+      <div id="wcard"><div id="wtext" aria-live="polite"></div></div>
+      <div id="dots" aria-hidden="true"></div>
+      <button id="next" class="glow">Reveal Another Wish ✨</button>
+    </div>
+  </section>
+  <section id="cake">
+    <h2 id="hb" aria-label="Happy Birthday"></h2>
+    <svg viewBox="0 0 200 190" class="reveal" aria-hidden="true">
+      <ellipse cx="100" cy="178" rx="92" ry="8" fill="#fff2"/>
+      <rect x="28" y="112" width="144" height="62" rx="12" fill="#b5359a"/>
+      <rect x="48" y="72" width="104" height="44" rx="10" fill="#e86bb8"/>
+      <path d="M28 124q12 14 24 0t24 0 24 0 24 0 24 0 24 0v-12H28z" fill="#fff7"/>
+      <path d="M48 82q9 11 17 0t17 0 17 0 17 0 17 0v-10H48z" fill="#fff7"/>
+      <g fill="#ffd166"><rect x="66" y="44" width="6" height="28" rx="2"/><rect x="97" y="44" width="6" height="28" rx="2"/><rect x="128" y="44" width="6" height="28" rx="2"/></g>
+      <g fill="#ffb703"><ellipse class="flame" cx="69" cy="34" rx="5" ry="10"/><ellipse class="flame" cx="100" cy="34" rx="5" ry="10"/><ellipse class="flame" cx="131" cy="34" rx="5" ry="10"/></g>
+    </svg>
+    <div><button id="wish" class="glow">Make a Wish 🎂</button></div>
+  </section>
+  <section id="finale"><div id="fl"></div></section>
+</main>
+
+<script src="memories.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
