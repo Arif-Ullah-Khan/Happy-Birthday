@@ -180,6 +180,44 @@ $("#wstage").addEventListener("pointermove", e => { if (e.pointerType !== "mouse
 $("#wstage").addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); show(0); } }, { threshold: 0.5 }).observe($("#wishes"));
 
+/* ---------- footer surprise ---------- */
+const surpriseLines = [
+  "Love life: 404 Not Found.",
+  "Phir bhi woh tujhe chhor ke chali gayi...😂",
+  "Cake ko aise kaatna jaise usne tera dil kaata tha. 😂",
+  "Candle aise phoonkna jaise usne teri umeedein bujhai thi 😭",
+  "Cake pe naam aise likhna jaise usne tera naam block list mein likha tha.💔",
+  "Cake ka woh haal karna jo usne tere dil ka kiya tha. 😢",
+  "Wish aisi maangna jo teri ex kabhi poori na kar saki. 😂",
+  "Aaj birthday hai tera, gift mein phir bhi single hi milega.",
+  "Cake kaat le bhai, zindagi toh pehle hi tujhe kaat chuki hai.",
+  "Smile aisi dena jaise abhi tak uska intezar nahi kar raha. 🤣",
+  "Khush reh bhai, koi nahi mila toh kya hua, hum toh hain tujhe tang karne ke liye 😂❤️" 
+];
+const surpriseDialog = $("#surprise-dialog"), surpriseMessage = $("#surprise-message"), surpriseNext = $("#surprise-next");
+let surpriseIndex = 0, surpriseTimer;
+const showSurpriseLine = () => {
+  clearTimeout(surpriseTimer);
+  surpriseMessage.textContent = surpriseLines[surpriseIndex];
+  surpriseNext.hidden = surpriseIndex === surpriseLines.length - 1;
+  if (surpriseNext.hidden) surpriseTimer = setTimeout(() => { if (surpriseDialog.open) surpriseDialog.close(); }, 16000);
+};
+const surpriseOpen = $("#surprise-open");
+surpriseOpen.onclick = () => { clearTimeout(surpriseTimer); surpriseIndex = 0; showSurpriseLine(); surpriseDialog.showModal(); };
+function revealSurpriseAtBottom() {
+  if (!document.body.classList.contains("open")) return;
+  if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 32) {
+    surpriseOpen.hidden = false;
+    removeEventListener("scroll", revealSurpriseAtBottom);
+    removeEventListener("resize", revealSurpriseAtBottom);
+  }
+}
+addEventListener("scroll", revealSurpriseAtBottom, { passive: true });
+addEventListener("resize", revealSurpriseAtBottom);
+surpriseNext.onclick = () => {
+  surpriseIndex++; showSurpriseLine();
+};
+
 /* ---------- the journey ---------- */
 $("#open").onclick = () => {
   document.body.classList.replace("locked", "open"); setPlay(true);
