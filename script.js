@@ -97,9 +97,15 @@ function setPlay(on) {
 }
 btn.onclick = () => setPlay(!playing);
 vol.oninput = () => { au.volume = vol.value; if (gain) gain.gain.value = vol.value * 0.6; };
+// Try audible autoplay on page load. Browsers that block it will retry after
+// the visitor clicks the surprise button, which is an allowed user gesture.
+au.play().then(() => {
+  playing = true; btn.textContent = "❚❚"; btn.classList.add("on");
+}).catch(() => {});
 
 /* ---------- balloons you can pop ---------- */
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hoverPop = matchMedia("(hover: hover) and (pointer: fine)").matches;
 let sfx;
 function popSound() {
   sfx = sfx || new (window.AudioContext || window.webkitAudioContext)(); sfx.resume();
@@ -123,12 +129,15 @@ const balloons = n => {
   for (let i = 0; i < n; i++) {
     const b = el("b"), u = el("u"), h = Math.floor(rnd(0, 360));
     b.dataset.h = h; b.style.cssText = `left:${rnd(2, 92)}vw;--bw:${rnd(54, 88)}px;--bc:hsl(${h} 85% 58%);--dx:${rnd(-70, 70)}px;animation-delay:${rnd(0, 2.5)}s;animation-duration:${rnd(9, 16)}s`;
-    u.style.setProperty("--sw", rnd(2.2, 4) + "s"); b.append(u); b.addEventListener("pointerdown", popB); $("#balloons").append(b); setTimeout(() => b.remove(), 19500);
+    u.style.setProperty("--sw", rnd(2.2, 4) + "s"); b.append(u);
+    b.addEventListener("pointerdown", popB);
+    if (hoverPop) b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") popB(e); });
+    $("#balloons").append(b); setTimeout(() => b.remove(), 19500);
   }
 };
 
 /* ---------- wishes, revealed one by one ---------- */
-const ALL = [...(C.extraWishes || []), ...C.wishes], card = $("#wcard"), box = $("#wtext"), nxt = $("#next"), dots = $("#dots");
+const ALL = [...(C.extraWishes || []), ...C.wishes].slice(0, 5), card = $("#wcard"), box = $("#wtext"), nxt = $("#next"), dots = $("#dots");
 ALL.forEach(() => dots.append(el("i")));
 let wi = -1, busy = false, fin = false, tm, fw;
 const lett = (b, str) => [...str].forEach((ch, i) => { if (ch === " ") return b.append(" "); const e = el("span", "lt", ch); e.style.animationDelay = i * 0.07 + "s"; b.append(e); });
